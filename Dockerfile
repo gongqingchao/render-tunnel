@@ -1,6 +1,7 @@
-FROM ghcr.io/erebe/wstunnel:v11.1.0
-USER root
-ENV SERVER_PROTOCOL=ws
-ENV SERVER_LISTEN=0.0.0.0
-ENV SERVER_PORT=10000
+FROM python:3.12-slim
+WORKDIR /app
+COPY server.py /app/server.py
+ENV PORT=10000
+ENV PYTHONUNBUFFERED=1
 EXPOSE 10000
+CMD ["python", "server.py"]
